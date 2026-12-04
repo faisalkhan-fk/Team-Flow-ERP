@@ -253,9 +253,9 @@
       "budget": 4500000,
       "priority": "Critical",
       "status": "In Progress",
-      "completionPercentage": 65,
+      "completionPercentage": 85,
       "leadEmployee": "Arjun Singhania",
-      "deadline": "2026-12-31T23:59:59.000Z"
+      "deadline": "2027-01-31T23:59:59.000Z"
     },
     {
       "_id": "66b000000000000000000002",
@@ -266,9 +266,9 @@
       "budget": 2800000,
       "priority": "High",
       "status": "In Progress",
-      "completionPercentage": 82,
+      "completionPercentage": 90,
       "leadEmployee": "Vikram Sethi",
-      "deadline": "2026-11-15T23:59:59.000Z"
+      "deadline": "2027-01-20T23:59:59.000Z"
     },
     {
       "_id": "66b000000000000000000003",
@@ -278,10 +278,23 @@
       "department": "Product",
       "budget": 3500000,
       "priority": "Medium",
-      "status": "Planning",
-      "completionPercentage": 25,
+      "status": "In Progress",
+      "completionPercentage": 45,
       "leadEmployee": "Sneha Roy",
       "deadline": "2027-02-28T23:59:59.000Z"
+    },
+    {
+      "_id": "66b000000000000000000004",
+      "projectCode": "PRJ-AIRTEL",
+      "title": "AI Workforce Telemetry & Analytics Engine",
+      "client": "Bharti Airtel Digital",
+      "department": "Engineering",
+      "budget": 3200000,
+      "priority": "High",
+      "status": "In Progress",
+      "completionPercentage": 40,
+      "leadEmployee": "Faisal Khan",
+      "deadline": "2027-03-15T23:59:59.000Z"
     }
   ],
   "tasks": [
@@ -293,9 +306,9 @@
       "projectCode": "PRJ-TATA",
       "assignedTo": "Arjun Singhania",
       "priority": "Urgent",
-      "status": "In Progress",
+      "status": "Todo",
       "estimatedHours": 6,
-      "dueDate": "2026-10-18T18:00:00.000Z"
+      "dueDate": "2026-12-12T18:00:00.000Z"
     },
     {
       "_id": "66c000000000000000000002",
@@ -307,116 +320,95 @@
       "priority": "High",
       "status": "Review",
       "estimatedHours": 8,
-      "dueDate": "2026-10-22T18:00:00.000Z"
+      "dueDate": "2026-12-18T18:00:00.000Z"
     },
     {
-      "_id": "66c00000000000000000003",
+      "_id": "66c000000000000000000003",
       "taskId": "TSK-103",
       "title": "Corporate Design Kit for Reliance Retail",
       "description": "Establish branding, sidebar components, and Indian mobile-first responsive layout.",
       "projectCode": "PRJ-RELIANCE",
       "assignedTo": "Vikram Sethi",
       "priority": "Medium",
-      "status": "Todo",
+      "status": "Done",
       "estimatedHours": 12,
-      "dueDate": "2026-10-20T18:00:00.000Z"
+      "dueDate": "2026-12-10T18:00:00.000Z"
+    },
+    {
+      "_id": "66c000000000000000000004",
+      "taskId": "TSK-104",
+      "title": "Real-time Telemetry Dashboard & PDF Export API",
+      "description": "Implement live analytics endpoints and multi-format report exports for Airtel Digital.",
+      "projectCode": "PRJ-AIRTEL",
+      "assignedTo": "Faisal Khan",
+      "priority": "High",
+      "status": "In Progress",
+      "estimatedHours": 10,
+      "dueDate": "2026-12-22T18:00:00.000Z"
     }
   ],
   "attendance": [
     {
-      "_id": "att-1792936627718",
+      "_id": "att-dec-101",
       "employeeId": "TF-IND-101",
       "employeeName": "Arjun Singhania",
       "department": "Engineering",
-      "date": "2026-10-25",
-      "checkIn": "19:27:07",
-      "checkOut": "19:27:42",
-      "status": "Late",
-      "workingHours": 0.1
-    },
-    {
-      "_id": "att-1792783515864",
-      "employeeId": "TF-IND-101",
-      "employeeName": "Arjun Singhania",
-      "department": "Engineering",
-      "date": "2026-10-23",
-      "checkIn": "00:55:15",
-      "checkOut": "00:55:19",
+      "date": "2026-12-04",
+      "checkIn": "09:05:12 IST",
+      "checkOut": "18:10:45 IST",
       "status": "Present",
-      "workingHours": 0.1
+      "workingHours": 9.1
     },
     {
-      "_id": "att-1792783480352",
-      "employeeId": "TF-IND-101",
-      "employeeName": "Arjun Singhania",
-      "department": "Engineering",
-      "date": "2026-10-23",
-      "checkIn": "00:54:40",
-      "checkOut": "00:55:05",
-      "status": "Present",
-      "workingHours": 0.1
-    },
-    {
-      "_id": "att-1792783105090",
+      "_id": "att-dec-107",
       "employeeId": "TF-IND-107",
       "employeeName": "Faisal Khan",
       "department": "Engineering",
-      "date": "2026-10-23",
-      "checkIn": "00:48:25",
-      "checkOut": "--:--",
+      "date": "2026-12-04",
+      "checkIn": "09:12:30 IST",
+      "checkOut": "18:20:00 IST",
       "status": "Present",
-      "workingHours": "In Progress"
+      "workingHours": 9.1
     },
     {
-      "_id": "att-1",
-      "employeeId": "TF-IND-101",
-      "employeeName": "Arjun Singhania",
-      "department": "Engineering",
-      "date": "2026-10-16",
-      "checkIn": "09:10:15 IST",
-      "checkOut": "--:--",
-      "status": "Present",
-      "workingHours": 8
-    },
-    {
-      "_id": "att-2",
+      "_id": "att-dec-102",
       "employeeId": "TF-IND-102",
       "employeeName": "Sneha Roy",
       "department": "Product",
-      "date": "2026-10-16",
-      "checkIn": "09:15:30 IST",
-      "checkOut": "--:--",
+      "date": "2026-12-04",
+      "checkIn": "09:18:10 IST",
+      "checkOut": "18:05:00 IST",
       "status": "Present",
-      "workingHours": 7.8
+      "workingHours": 8.8
     },
     {
-      "_id": "att-3",
+      "_id": "att-dec-103",
       "employeeId": "TF-IND-103",
       "employeeName": "Vikram Sethi",
       "department": "Design",
-      "date": "2026-10-16",
-      "checkIn": "09:40:10 IST",
-      "checkOut": "--:--",
+      "date": "2026-12-04",
+      "checkIn": "09:42:15 IST",
+      "checkOut": "18:30:00 IST",
       "status": "Late",
-      "workingHours": 7.5
+      "workingHours": 8.8
     },
     {
-      "_id": "att-4",
+      "_id": "att-dec-104",
       "employeeId": "TF-IND-104",
       "employeeName": "Ananya Sharma",
       "department": "Engineering",
-      "date": "2026-10-16",
-      "checkIn": "08:55:00 IST",
-      "checkOut": "--:--",
+      "date": "2026-12-04",
+      "checkIn": "08:58:00 IST",
+      "checkOut": "17:55:00 IST",
       "status": "Present",
-      "workingHours": 8.2
+      "workingHours": 8.9
     },
     {
-      "_id": "att-5",
+      "_id": "att-dec-105",
       "employeeId": "TF-IND-105",
       "employeeName": "Rohan Mehra",
       "department": "Marketing",
-      "date": "2026-10-16",
+      "date": "2026-12-04",
       "checkIn": "--:--",
       "checkOut": "--:--",
       "status": "On Leave",
@@ -425,66 +417,66 @@
   ],
   "leaves": [
     {
-      "_id": "lv-1792783105097",
+      "_id": "lv-dec-107",
       "employeeId": "TF-IND-107",
       "employeeName": "Faisal Khan",
       "department": "Engineering",
       "leaveType": "Casual Leave",
-      "startDate": "2026-10-25",
-      "endDate": "2026-10-26",
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-15",
       "days": 2,
-      "reason": "Family event",
-      "status": "REJECTED",
-      "appliedAt": "2026-10-23T19:18:25.097Z"
+      "reason": "Family wedding celebration",
+      "status": "PENDING",
+      "appliedAt": "2026-12-03T11:20:00.000Z"
     },
     {
-      "_id": "lv-1",
+      "_id": "lv-dec-105",
       "employeeId": "TF-IND-105",
       "employeeName": "Rohan Mehra",
       "department": "Marketing",
       "leaveType": "Paid Leave",
-      "startDate": "2026-10-16",
-      "endDate": "2026-10-18",
+      "startDate": "2026-12-04",
+      "endDate": "2026-12-06",
       "days": 3,
-      "reason": "Diwali family celebrations & personal travel to Jaipur",
+      "reason": "Winter family trip to Jaipur",
       "status": "APPROVED",
-      "appliedAt": "2026-10-14T10:00:00.000Z"
+      "appliedAt": "2026-12-01T10:00:00.000Z"
     },
     {
-      "_id": "lv-2",
+      "_id": "lv-dec-103",
       "employeeId": "TF-IND-103",
       "employeeName": "Vikram Sethi",
       "department": "Design",
       "leaveType": "Sick Leave",
-      "startDate": "2026-10-22",
-      "endDate": "2026-10-23",
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-02",
       "days": 2,
       "reason": "Doctor consultation at Max Healthcare Hospital",
       "status": "APPROVED",
-      "appliedAt": "2026-10-15T14:30:00.000Z"
+      "appliedAt": "2026-11-30T14:30:00.000Z"
     }
   ],
   "notifications": [
     {
       "id": "notif-1",
-      "message": "PRJ-TATA (Tata Digital) milestone 2 reached (65% progress).",
+      "message": "PRJ-TATA (Tata Digital) milestone 3 reached (85% progress).",
       "type": "PROJECT",
       "read": true,
-      "createdAt": "2026-10-16T08:30:00.000Z"
+      "createdAt": "2026-12-04T09:30:00.000Z"
     },
     {
       "id": "notif-2",
-      "message": "Leave application from Vikram Sethi is pending HR approval.",
+      "message": "Leave application from Faisal Khan (14–15 Dec) is pending HR approval.",
       "type": "HR",
       "read": true,
-      "createdAt": "2026-10-16T09:15:00.000Z"
+      "createdAt": "2026-12-03T11:25:00.000Z"
     },
     {
       "id": "notif-3",
-      "message": "Monthly salary slips for October 2026 generated with EPF and TDS breakdown.",
+      "message": "Monthly salary slips for November 2026 generated with EPF and TDS breakdown.",
       "type": "PAYROLL",
       "read": true,
-      "createdAt": "2026-10-15T17:00:00.000Z"
+      "createdAt": "2026-12-01T17:00:00.000Z"
     }
   ]
 }

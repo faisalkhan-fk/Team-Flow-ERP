@@ -111,7 +111,12 @@ export default function Reports() {
       const res = await axios.get('/api/attendance');
       const logs = Array.isArray(res.data) ? res.data : [];
 
-      triggerPdfGeneration('Monthly_Attendance_Report_October_2026.pdf', {
+      const now = new Date();
+      const monthLabel = now.toLocaleString('en-IN', { month: 'long' });
+      const yearLabel = now.getFullYear();
+      const todayIso = now.toISOString().slice(0, 10);
+
+      triggerPdfGeneration(`Monthly_Attendance_Report_${monthLabel}_${yearLabel}.pdf`, {
         title: 'Monthly Attendance & Time Tracking Telemetry Report',
         subtitle: 'Official workforce biometric logs, shift durations, and punctuality audit',
         headers: ['Emp ID', 'Employee Name', 'Department', 'Date', 'Check-In', 'Check-Out', 'Shift Duration', 'Status'],
@@ -119,7 +124,7 @@ export default function Reports() {
           l.employeeId || 'TF-EMP',
           l.employeeName || 'Staff',
           l.department || 'Engineering',
-          l.date || '2026-10-24',
+          l.date || todayIso,
           l.checkIn || '--:--',
           l.checkOut || '--:--',
           `${l.workingHours || 8.0} hrs`,
@@ -138,12 +143,17 @@ export default function Reports() {
       const res = await axios.get('/api/attendance');
       const logs = Array.isArray(res.data) ? res.data : [];
 
+      const now = new Date();
+      const monthLabel = now.toLocaleString('en-IN', { month: 'long' });
+      const yearLabel = now.getFullYear();
+      const todayIso = now.toISOString().slice(0, 10);
+
       let csv = 'Employee ID,Employee Name,Department,Date,Check-In,Check-Out,Working Hours,Status\n';
       logs.forEach((l) => {
-        csv += `"${l.employeeId || 'TF-EMP'}","${l.employeeName || 'Staff'}","${l.department || 'Engineering'}","${l.date || '2026-10-24'}","${l.checkIn || '--:--'}","${l.checkOut || '--:--'}","${l.workingHours || 8.0} hrs","${l.status || 'Present'}"\n`;
+        csv += `"${l.employeeId || 'TF-EMP'}","${l.employeeName || 'Staff'}","${l.department || 'Engineering'}","${l.date || todayIso}","${l.checkIn || '--:--'}","${l.checkOut || '--:--'}","${l.workingHours || 8.0} hrs","${l.status || 'Present'}"\n`;
       });
 
-      downloadCSV('Monthly_Attendance_Report_October_2026.csv', csv);
+      downloadCSV(`Monthly_Attendance_Report_${monthLabel}_${yearLabel}.csv`, csv);
     } catch (err) {
       showToast('Error: ' + err.message);
     } finally {

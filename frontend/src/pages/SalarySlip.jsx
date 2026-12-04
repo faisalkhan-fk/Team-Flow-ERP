@@ -18,46 +18,82 @@ export default function SalarySlip() {
   const [loading, setLoading] = useState(true);
   const [downloading, setDownloading] = useState(false);
   const [accessDenied, setAccessDenied] = useState(false);
-  const [payPeriod, setPayPeriod] = useState('sep-2026'); // Defaults to last completed payroll cycle
+  // Dynamically build Corporate Payroll Cycles based on live current date
+  const buildPayrollPeriods = () => {
+    const now = new Date();
+    const curYear = now.getFullYear();
+    const curMonth = now.getMonth();
+    const todayDate = now.getDate();
+    const daysInCurMonth = new Date(curYear, curMonth + 1, 0).getDate();
+    const curFull = now.toLocaleString('en-IN', { month: 'long' });
+    const curShort = now.toLocaleString('en-IN', { month: 'short' });
+    const dayPad = String(todayDate).padStart(2, '0');
 
-  // Supported Corporate Payroll Cycles
-  const PERIODS = {
-    'sep-2026': {
-      label: 'September 2026 (Last Closed & Paid Cycle)',
-      badge: 'OFFICIAL SALARY SLIP - SEPTEMBER 2026',
-      periodText: 'Pay Period: 01-Sep-2026 to 30-Sep-2026',
-      workingDays: '30 Days | Payable: 30 Days (Completed Cycle)',
-      statusText: 'Disbursed & Closed',
-      statusColor: '#059669',
-      statusBg: '#ecfdf5',
-      factor: 1,
-      isProvisional: false,
-    },
-    'oct-till-date': {
-      label: 'October 2026 (Running Till Date: 24-Oct)',
-      badge: 'PROVISIONAL INTERIM SLIP - OCTOBER 2026',
-      periodText: 'Pay Period: 01-Oct-2026 to 24-Oct-2026 (Till Date)',
-      workingDays: '31 Days | Payable: 24 Days (Active Month Pro-rata)',
-      statusText: 'Provisional (Month In-Progress: Day 24 of 31)',
+    const periods = {};
+
+    const addClosedMonth = (monthsBack, isLatestClosed = false) => {
+      const d = new Date(curYear, curMonth - monthsBack, 1);
+      const yr = d.getFullYear();
+      const mFull = d.toLocaleString('en-IN', { month: 'long' });
+      const mShort = d.toLocaleString('en-IN', { month: 'short' });
+      const totalDays = new Date(yr, d.getMonth() + 1, 0).getDate();
+      const key = `${mShort.toLowerCase()}-${yr}`;
+
+      periods[key] = {
+        label: isLatestClosed
+          ? `${mFull} ${yr} (Closed & Disbursed Cycle)`
+          : `${mFull} ${yr} (Closed & Paid)`,
+        badge: `OFFICIAL SALARY SLIP - ${mFull.toUpperCase()} ${yr}`,
+        periodText: `Pay Period: 01-${mShort}-${yr} to ${String(totalDays).padStart(2, '0')}-${mShort}-${yr}`,
+        workingDays: `${totalDays} Days | Payable: ${totalDays} Days (Completed Cycle)`,
+        statusText: 'Disbursed & Closed',
+        statusColor: '#059669',
+        statusBg: '#ecfdf5',
+        factor: 1,
+        isProvisional: false,
+      };
+      return key;
+    };
+
+    // 1. Latest completed & paid payroll cycle (default)
+    const latestClosedKey = addClosedMonth(1, true);
+
+    // 2. Current running month (pro-rata till today's date)
+    periods[`${curShort.toLowerCase()}-${curYear}-till-date`] = {
+      label: `${curFull} ${curYear} (Till Date: ${dayPad}-${curShort} - Interim)`,
+      badge: `PROVISIONAL INTERIM SLIP - ${curFull.toUpperCase()} ${curYear}`,
+      periodText: `Pay Period: 01-${curShort}-${curYear} to ${dayPad}-${curShort}-${curYear} (Till Date)`,
+      workingDays: `${daysInCurMonth} Days | Payable: ${todayDate} Days (Active Month Pro-rata)`,
+      statusText: `Provisional (Month In-Progress: Day ${todayDate} of ${daysInCurMonth})`,
       statusColor: '#d97706',
       statusBg: '#fef3c7',
-      factor: 24 / 31,
+      factor: todayDate / daysInCurMonth,
       isProvisional: true,
-    },
-    'oct-projected': {
-      label: 'October 2026 (Month-End Full Projection)',
-      badge: 'PROJECTED SALARY SLIP - OCTOBER 2026',
-      periodText: 'Pay Period: 01-Oct-2026 to 31-Oct-2026 (Projected)',
-      workingDays: '31 Days | Payable: 31 Days (Full Month Projection)',
+    };
+
+    // 3. Current month full month-end projection
+    periods[`${curShort.toLowerCase()}-${curYear}-projected`] = {
+      label: `${curFull} ${curYear} (Month-End Projected)`,
+      badge: `PROJECTED SALARY SLIP - ${curFull.toUpperCase()} ${curYear}`,
+      periodText: `Pay Period: 01-${curShort}-${curYear} to ${String(daysInCurMonth).padStart(2, '0')}-${curShort}-${curYear} (Projected)`,
+      workingDays: `${daysInCurMonth} Days | Payable: ${daysInCurMonth} Days (Full Month Projection)`,
       statusText: 'Month-End Processing Pending',
       statusColor: '#2563eb',
       statusBg: '#eff6ff',
       factor: 1,
       isProvisional: true,
-    },
+    };
+
+    // 4. Previous historical closed months
+    addClosedMonth(2, false);
+    addClosedMonth(3, false);
+
+    return { periods, defaultKey: latestClosedKey };
   };
 
-  const currentPeriodConfig = PERIODS[payPeriod] || PERIODS['sep-2026'];
+  const { periods: PERIODS, defaultKey: defaultPeriodKey } = buildPayrollPeriods();
+  const [payPeriod, setPayPeriod] = useState(defaultPeriodKey); // Defaults to last completed payroll cycle
+  const currentPeriodConfig = PERIODS[payPeriod] || PERIODS[defaultPeriodKey];
 
   // Check if an employee record matches current logged-in user
   const isOwnProfile = (emp) => {
@@ -299,9 +335,9 @@ export default function SalarySlip() {
                   cursor: 'pointer',
                 }}
               >
-                <option value="sep-2026">September 2026 (Closed & Disbursed Cycle)</option>
-                <option value="oct-till-date">October 2026 (Till Date: 24-Oct - Interim)</option>
-                <option value="oct-projected">October 2026 (Month-End Projected)</option>
+                {Object.entries(PERIODS).map(([key, cfg]) => (
+                  <option key={key} value={key}>{cfg.label}</option>
+                ))}
               </select>
             </div>
 
