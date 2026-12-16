@@ -5,7 +5,7 @@ import Navbar from '../components/Navbar';
 import { Clock, CheckCircle2, UserCheck, Calendar, Play, Square } from 'lucide-react';
 
 export default function Attendance() {
-  const currentUser = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')) : null;
+  const currentUser = sessionStorage.getItem('user') ? JSON.parse(sessionStorage.getItem('user')) : null;
   const currentEmpId = currentUser?.employeeId || (currentUser?.username === 'faisal' ? 'TF-IND-107' : currentUser?.username === 'admin' ? 'TF-IND-101' : 'TF-IND-100');
   const currentEmpName = currentUser?.name || currentUser?.username || 'Employee';
   const currentDept = currentUser?.department || 'Engineering';

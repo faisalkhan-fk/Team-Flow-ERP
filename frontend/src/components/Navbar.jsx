@@ -6,7 +6,7 @@ import { Bell, Search, Plus, LogOut, ChevronRight, Sparkles } from 'lucide-react
 export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
-  const rawUser = localStorage.getItem('user');
+  const rawUser = sessionStorage.getItem('user');
   const user = rawUser ? JSON.parse(rawUser) : { username: 'admin', name: 'Arjun Singhania', roles: ['ROLE_ADMIN'] };
 
   const [notifications, setNotifications] = useState([]);
@@ -36,6 +36,7 @@ export default function Navbar() {
   };
 
   const handleLogout = () => {
+    sessionStorage.removeItem('user');
     localStorage.removeItem('user');
     navigate('/login');
   };

@@ -5,7 +5,7 @@ import Navbar from '../components/Navbar';
 import { Building2, Plus, DollarSign, MapPin, User, X } from 'lucide-react';
 
 export default function Departments() {
-  const currentUser = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')) : null;
+  const currentUser = sessionStorage.getItem('user') ? JSON.parse(sessionStorage.getItem('user')) : null;
   const isAdmin = currentUser?.role === 'ROLE_ADMIN' || currentUser?.roles?.[0] === 'ROLE_ADMIN';
 
   const [departments, setDepartments] = useState([]);

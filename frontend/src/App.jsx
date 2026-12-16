@@ -18,9 +18,27 @@ import AI from './pages/AI';
 import Reports from './pages/Reports';
 
 function App() {
+  // Clear any legacy persistent localStorage login so browser restarts always require fresh login
+  if (localStorage.getItem('user')) {
+    localStorage.removeItem('user');
+  }
+
   const PrivateRoute = ({ children }) => {
-    const user = localStorage.getItem('user');
-    return user ? children : <Navigate to="/login" />;
+    try {
+      const raw = sessionStorage.getItem('user');
+      if (!raw) return <Navigate to="/login" replace />;
+      const parsed = JSON.parse(raw);
+      const SESSION_MAX_AGE_MS = 60 * 60 * 1000; // 1 hour max session age
+      const isExpired = parsed?.loginAt && (Date.now() - parsed.loginAt > SESSION_MAX_AGE_MS);
+      if (!parsed?.username || isExpired) {
+        sessionStorage.removeItem('user');
+        return <Navigate to="/login" replace />;
+      }
+      return children;
+    } catch {
+      sessionStorage.removeItem('user');
+      return <Navigate to="/login" replace />;
+    }
   };
 
   return (

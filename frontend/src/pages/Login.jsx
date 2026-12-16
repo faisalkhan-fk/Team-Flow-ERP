@@ -18,8 +18,9 @@ export default function Login() {
       setError('');
       setIsPending(false);
       const res = await axios.post('/api/auth/login', { username, password });
-      // Store authentic user role (Admin, Manager, or Employee)
-      localStorage.setItem('user', JSON.stringify(res.data));
+      // Store authentic user role in sessionStorage (auto-clears on browser/tab close)
+      localStorage.removeItem('user');
+      sessionStorage.setItem('user', JSON.stringify({ ...res.data, loginAt: Date.now() }));
       navigate('/dashboard');
     } catch (err) {
       const msg = err.response?.data?.message || 'Invalid credentials. Please verify username and password.';
