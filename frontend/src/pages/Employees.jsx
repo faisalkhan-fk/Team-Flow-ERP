@@ -79,6 +79,12 @@ export default function Employees() {
     return isOwnProfile(emp);
   };
 
+  // Compensation & Performance privacy: ONLY Admin or the logged-in employee themselves can view!
+  const canViewSensitiveMetrics = (emp) => {
+    if (isAdmin) return true;
+    return isOwnProfile(emp);
+  };
+
   // Delete permission: Only Admin can delete employees
   const canDeleteEmployee = () => {
     return isAdmin;
@@ -543,18 +549,60 @@ export default function Employees() {
                       </td>
 
                       <td style={{ padding: '14px 18px', fontWeight: 700, color: '#0f172a' }}>
-                        ₹{(emp.salary || 0).toLocaleString('en-IN')} / yr
-                        <div style={{ fontSize: '0.75rem', color: '#4f46e5', fontWeight: 600 }}>
-                          ({((emp.salary || 0) / 100000).toFixed(1)} LPA)
-                        </div>
+                        {canViewSensitiveMetrics(emp) ? (
+                          <>
+                            ₹{(emp.salary || 0).toLocaleString('en-IN')} / yr
+                            <div style={{ fontSize: '0.75rem', color: '#4f46e5', fontWeight: 600 }}>
+                              ({((emp.salary || 0) / 100000).toFixed(1)} LPA)
+                            </div>
+                          </>
+                        ) : (
+                          <span
+                            style={{
+                              padding: '5px 8px',
+                              backgroundColor: '#f1f5f9',
+                              color: '#94a3b8',
+                              borderRadius: '6px',
+                              fontSize: '0.72rem',
+                              fontWeight: 600,
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '4px',
+                              cursor: 'not-allowed',
+                            }}
+                            title="Confidential: Only this employee or Admin can view compensation"
+                          >
+                            🔒 Private
+                          </span>
+                        )}
                       </td>
 
                       <td style={{ padding: '14px 18px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#f59e0b', fontWeight: 700 }}>
-                          <Star size={14} fill="#f59e0b" />
-                          <span>{emp.performanceScore || '4.2'}</span>
-                          <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>/ 5.0</span>
-                        </div>
+                        {canViewSensitiveMetrics(emp) ? (
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#f59e0b', fontWeight: 700 }}>
+                            <Star size={14} fill="#f59e0b" />
+                            <span>{emp.performanceScore || '4.2'}</span>
+                            <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>/ 5.0</span>
+                          </div>
+                        ) : (
+                          <span
+                            style={{
+                              padding: '5px 8px',
+                              backgroundColor: '#f1f5f9',
+                              color: '#94a3b8',
+                              borderRadius: '6px',
+                              fontSize: '0.72rem',
+                              fontWeight: 600,
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '4px',
+                              cursor: 'not-allowed',
+                            }}
+                            title="Confidential: Only this employee or Admin can view performance score"
+                          >
+                            🔒 Private
+                          </span>
+                        )}
                       </td>
 
                       <td style={{ padding: '14px 18px' }}>
@@ -674,8 +722,30 @@ export default function Employees() {
                     <span style={{ color: '#64748b' }}>{emp.email}</span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span style={{ fontWeight: 800, color: '#16a34a', fontSize: '0.9rem' }}>₹</span>
-                    <span><strong>₹{(emp.salary || 0).toLocaleString('en-IN')}</strong> / yr <span style={{ color: '#4f46e5', fontWeight: 600, fontSize: '0.75rem' }}>({((emp.salary || 0) / 100000).toFixed(1)} LPA)</span></span>
+                    {canViewSensitiveMetrics(emp) ? (
+                      <>
+                        <span style={{ fontWeight: 800, color: '#16a34a', fontSize: '0.9rem' }}>₹</span>
+                        <span><strong>₹{(emp.salary || 0).toLocaleString('en-IN')}</strong> / yr <span style={{ color: '#4f46e5', fontWeight: 600, fontSize: '0.75rem' }}>({((emp.salary || 0) / 100000).toFixed(1)} LPA)</span></span>
+                      </>
+                    ) : (
+                      <span
+                        style={{
+                          padding: '4px 8px',
+                          backgroundColor: '#f1f5f9',
+                          color: '#94a3b8',
+                          borderRadius: '6px',
+                          fontSize: '0.72rem',
+                          fontWeight: 600,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                          cursor: 'not-allowed',
+                        }}
+                        title="Confidential: Only this employee or Admin can view compensation"
+                      >
+                        🔒 Compensation Private
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -686,10 +756,30 @@ export default function Employees() {
                   borderTop: '1px solid #f1f5f9',
                   paddingTop: '10px',
                 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#f59e0b', fontWeight: 700, fontSize: '0.85rem' }}>
-                    <Star size={14} fill="#f59e0b" />
-                    <span>{emp.performanceScore || '4.2'}</span>
-                  </div>
+                  {canViewSensitiveMetrics(emp) ? (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#f59e0b', fontWeight: 700, fontSize: '0.85rem' }}>
+                      <Star size={14} fill="#f59e0b" />
+                      <span>{emp.performanceScore || '4.2'}</span>
+                    </div>
+                  ) : (
+                    <span
+                      style={{
+                        padding: '4px 8px',
+                        backgroundColor: '#f1f5f9',
+                        color: '#94a3b8',
+                        borderRadius: '6px',
+                        fontSize: '0.72rem',
+                        fontWeight: 600,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        cursor: 'not-allowed',
+                      }}
+                      title="Confidential: Only this employee or Admin can view performance score"
+                    >
+                      🔒 Private
+                    </span>
+                  )}
                   <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
                     {canViewPaySlip(emp) && (
                       <Link
